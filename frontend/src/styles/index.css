@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    overscroll-behavior: none;
+    background-color: #fbf9f5;
+    color: #1b1c1a;
+  }
+
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+}
+
+@supports (scrollbar-width: none) {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  line-height: 1;
+  vertical-align: middle;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes heroProgress {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.slide-progress-active {
+  animation: heroProgress 5.5s linear forwards;
+}
+
+.hero-slide {
+  opacity: 0.95;
+  transition: opacity 0.5s ease;
+}
+
+.hero-slide.active {
+  opacity: 1;
+}
+
+.hero-zoom-img {
+  transition: transform 7s ease-out;
+}
+
+.hero-slide.active .hero-zoom-img {
+  transform: scale(1.015);
+}
+
+@keyframes cinemaBackdropPan {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+.cinema-backdrop-motion {
+  animation: cinemaBackdropPan 18s ease-in-out infinite;
+  will-change: transform;
+}
