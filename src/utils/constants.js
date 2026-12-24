@@ -1,26 +1,31 @@
 export const CONTACT_INFO = {
-  brandName: 'SHOTHOUSE WEDDINGS',
+  brandName: 'SHOTHOUSE',
   shortBrand: 'SHOTHOUSE',
   phoneDisplay: '+91 78230 51181',
   phoneHref: 'tel:+917823051181',
-  atelierPhoneDisplay: '+91 (011) 4890 2200',
   email: 'concierge@shothouseweddings.com',
   emailHref: 'mailto:concierge@shothouseweddings.com',
   whatsappHref: 'https://wa.me/917823051181',
-  instagramHref: 'https://www.instagram.com/shothouseweddings?fqnt=MTAxdzQ0MmhtOTlpbQ%3D%3D&utm_source=qr',
-  instagramHandle: '@shothouseweddings',
-  facebookHref: 'https://www.facebook.com/shothouseweddings',
-  logoSrc: '/images/logo.png',
-  ateliers: [
+  instagramHref: 'https://www.instagram.com/shothouse.in',
+  instagramHandle: '@shothouse.in',
+  instagramProHref: 'https://www.instagram.com/shothousephotography',
+  instagramProHandle: '@shothousephotography',
+  instagramAccounts: [
     {
-      city: 'New Delhi',
-      address: 'The Imperial Chambers, Mehrauli Heritage Corridor',
+      id: 'professional',
+      label: 'Professional Shoots',
+      handle: '@shothousephotography',
+      href: 'https://www.instagram.com/shothousephotography',
     },
     {
-      city: 'Mumbai',
-      address: 'Kala Ghoda Arts Precinct, South Mumbai',
+      id: 'weddings',
+      label: 'Weddings & Ceremonies',
+      handle: '@shothouse.in',
+      href: 'https://www.instagram.com/shothouse.in',
     },
   ],
+  facebookHref: 'https://www.facebook.com/shothouseweddings',
+  logoSrc: '/images/logo.png',
 };
 
 export const BOOKING_PURPOSES = [

@@ -7,7 +7,7 @@ import ReelLightboxModal from '../components/ReelLightboxModal';
 import OptimizedImage from '../components/OptimizedImage';
 
 export default function AboutUsPage() {
-  useDocumentTitle('About Us & Atelier Philosophy | SHOTHOUSE WEDDINGS');
+  useDocumentTitle('About Us & Philosophy | SHOTHOUSE');
   const [activeReel, setActiveReel] = useState(null);
 
   return (
@@ -20,7 +20,7 @@ export default function AboutUsPage() {
             <div className="flex items-center gap-3">
               <span className="w-8 h-[1px] bg-secondary" />
               <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest">
-                Our Atelier Philosophy
+                Our Philosophy
               </span>
             </div>
 
@@ -29,12 +29,12 @@ export default function AboutUsPage() {
                 Every Moment Deserves to Be Remembered.
               </p>
               <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-                SHOTHOUSE WEDDINGS
+                SHOTHOUSE
               </h1>
               <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
                 Founded on the conviction that wedding filmmaking and fine art portraiture deserve
-                the patience of cinema, SHOTHOUSE WEDDINGS crafts heirloom archives for discerning
-                families across India and international destinations.
+                the patience of cinema, SHOTHOUSE crafts heirloom archives for discerning families
+                across India and international destinations.
               </p>
             </div>
 
@@ -306,34 +306,35 @@ export default function AboutUsPage() {
         <div className="max-w-[1440px] mx-auto px-margin-mobile md:px-margin text-center space-y-space-md relative z-10">
           <div className="space-y-3 max-w-2xl mx-auto">
             <span className="font-label-caps text-label-caps uppercase text-secondary-fixed tracking-[0.25em]">
-              Reserve Your Archival Crew
+              Reserve Your Crew
             </span>
-            <h2 className="font-headline-lg text-headline-lg text-on-primary">
-              SHOT HOUSE WEDDINGS
-            </h2>
+            <h2 className="font-headline-lg text-headline-lg text-on-primary">SHOTHOUSE</h2>
             <p className="font-quote-italic text-quote-italic text-secondary-fixed italic">
               Your Story. Our Frames. Forever Memories.
             </p>
             <p className="font-body-md text-body-md text-on-primary/80 pt-2">
-              We accept a restricted number of commission dates each wedding season to guarantee
+              We accept a restricted number of booking dates each wedding season to guarantee
               dedicated artistic direction.
             </p>
           </div>
 
-          <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a
-              className="px-8 py-4 bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-colors duration-300 font-semibold shadow-lg"
-              href={CONTACT_INFO.instagramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Bookings &amp; Enquiries: Instagram DM
-            </a>
+          <div className="pt-4 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
+            {CONTACT_INFO.instagramAccounts.map((insta) => (
+              <a
+                key={insta.id}
+                className="px-7 py-4 bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-widest hover:bg-on-primary hover:text-primary transition-colors duration-300 font-semibold shadow-lg"
+                href={insta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {insta.label}: {insta.handle}
+              </a>
+            ))}
             <a
               className="px-8 py-4 bg-primary-container text-on-primary font-label-caps text-label-caps uppercase tracking-widest hover:bg-surface-container-high hover:text-on-surface transition-colors duration-300"
               href={CONTACT_INFO.emailHref}
             >
-              Email Concierge Salon
+              Email Us
             </a>
             <Link
               to="/book"

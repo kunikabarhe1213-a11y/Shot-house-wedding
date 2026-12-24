@@ -238,7 +238,7 @@ function PackageShowcaseBlock({ pkg, onSelect }) {
 }
 
 export default function PackagesPage() {
-  useDocumentTitle('Wedding Packages & Investment | SHOTHOUSE WEDDINGS');
+  useDocumentTitle('Wedding Packages & Investment | SHOTHOUSE');
   const navigate = useNavigate();
 
   const handleSelectPackage = (packageLabel) => {
@@ -776,7 +776,7 @@ export default function PackagesPage() {
               />
             </div>
             <span className="font-label-caps text-label-caps uppercase tracking-widest text-secondary-fixed font-semibold">
-              SHOT HOUSE WEDDINGS
+              SHOTHOUSE
             </span>
           </div>
 
@@ -789,21 +789,26 @@ export default function PackagesPage() {
               </span>
             </h2>
             <p className="font-body-lg text-body-lg text-surface-dim max-w-xl mx-auto font-light">
-              Dates for upcoming wedding seasons are strictly reserved on a first-confirmed schedule.
-              Reach out directly via Instagram DM or initiate an atelier consultation.
+              Dates for upcoming wedding seasons and professional shoots are strictly reserved on a
+              first-confirmed schedule. Reach out via Instagram DM or schedule a consultation.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <a
-              className="w-full sm:w-auto px-8 py-4 bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-widest font-semibold hover:bg-surface-bright hover:text-primary transition-colors duration-300 shadow-lg inline-flex items-center justify-center gap-2"
-              href={CONTACT_INFO.instagramHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="material-symbols-outlined text-lg">chat</span>
-              <span>Bookings &amp; Enquiries: Instagram DM</span>
-            </a>
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 pt-4">
+            {CONTACT_INFO.instagramAccounts.map((insta) => (
+              <a
+                key={insta.id}
+                className="w-full sm:w-auto px-7 py-4 bg-secondary-fixed text-on-secondary-fixed font-label-caps text-label-caps uppercase tracking-widest font-semibold hover:bg-surface-bright hover:text-primary transition-colors duration-300 shadow-lg inline-flex items-center justify-center gap-2"
+                href={insta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="material-symbols-outlined text-lg">chat</span>
+                <span>
+                  {insta.label}: {insta.handle}
+                </span>
+              </a>
+            ))}
             <Link
               to="/book"
               className="w-full sm:w-auto px-8 py-4 bg-transparent border border-secondary text-surface-bright font-label-caps text-label-caps uppercase tracking-widest hover:bg-surface-container-highest/20 transition-colors duration-300 inline-flex items-center justify-center gap-2"
@@ -814,9 +819,9 @@ export default function PackagesPage() {
           </div>
 
           <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
-            <span className="text-surface-dim">New Delhi Atelier</span>
+            <span className="text-surface-dim">Editorial Photography</span>
             <span className="text-secondary">•</span>
-            <span className="text-surface-dim">Mumbai Atelier</span>
+            <span className="text-surface-dim">Cinema Films</span>
             <span className="text-secondary">•</span>
             <span className="text-surface-dim">Worldwide Commissions</span>
           </div>

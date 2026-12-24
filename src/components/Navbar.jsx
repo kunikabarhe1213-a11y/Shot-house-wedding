@@ -26,11 +26,11 @@ export default function Navbar() {
           <Link
             to="/"
             className="flex items-center gap-3 transition-opacity duration-300 hover:opacity-85"
-            aria-label="SHOTHOUSE WEDDINGS Home"
+            aria-label="SHOTHOUSE Home"
           >
             <img
               src={CONTACT_INFO.logoSrc}
-              alt="SHOTHOUSE WEDDINGS Logo"
+              alt="SHOTHOUSE Logo"
               className="h-14 w-auto object-contain"
             />
             <span className="hidden sm:inline-block font-label-caps text-label-caps uppercase text-secondary tracking-widest font-semibold">
@@ -72,7 +72,7 @@ export default function Navbar() {
 
           <Link
             to="/about#founders"
-            aria-label="Meet the Founders & Atelier"
+            aria-label="Meet the Founders"
             title="Meet the Founders"
             className="w-8 h-8 rounded-full bg-primary flex items-center justify-center hover:bg-secondary transition-colors duration-300"
           >
@@ -122,7 +122,7 @@ export default function Navbar() {
               Book Your Date
             </Link>
 
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-on-surface-variant">
+            <div className="pt-3 flex flex-col gap-2 text-xs text-on-surface-variant">
               <a
                 href={CONTACT_INFO.phoneHref}
                 className="inline-flex items-center gap-1.5 hover:text-secondary transition-colors"
@@ -130,15 +130,22 @@ export default function Navbar() {
                 <span className="material-symbols-outlined text-base">call</span>
                 <span>{CONTACT_INFO.phoneDisplay}</span>
               </a>
-              <a
-                href={CONTACT_INFO.instagramHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 hover:text-secondary transition-colors"
-              >
-                <span>{CONTACT_INFO.instagramHandle}</span>
-                <span className="material-symbols-outlined text-sm">arrow_outward</span>
-              </a>
+              <div className="flex flex-wrap items-center gap-4">
+                {CONTACT_INFO.instagramAccounts.map((insta) => (
+                  <a
+                    key={insta.id}
+                    href={insta.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 hover:text-secondary transition-colors"
+                  >
+                    <span>
+                      {insta.label}: {insta.handle}
+                    </span>
+                    <span className="material-symbols-outlined text-sm">arrow_outward</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </nav>
         </div>

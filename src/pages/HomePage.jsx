@@ -21,7 +21,7 @@ const GALLERY_FILTERS = [
 ];
 
 export default function HomePage() {
-  useDocumentTitle('SHOTHOUSE WEDDINGS | Editorial Luxury Photography & Cinematography');
+  useDocumentTitle('SHOTHOUSE | Editorial Luxury Photography & Cinematography');
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -532,15 +532,15 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 6: ATELIER & CONCIERGE BANNER */}
+      {/* SECTION 6: COMMISSIONS & BOOKING BANNER */}
       <section className="w-full py-space-xl bg-primary-container text-on-primary">
         <div className="w-full max-w-[1440px] mx-auto px-margin-mobile md:px-margin flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-3 max-w-2xl text-center lg:text-left">
             <span className="font-label-caps text-label-caps uppercase tracking-[0.2em] text-secondary-fixed">
-              Ateliers &amp; Concierge
+              Worldwide Commissions
             </span>
             <h2 className="font-headline-lg text-headline-md md:text-headline-lg text-surface">
-              New Delhi &amp; Mumbai Salons · Worldwide Commissions
+              Bespoke Wedding Cinema &amp; Professional Shoots
             </h2>
             <p className="font-body-md text-body-md text-surface-dim">
               Explore our curated wedding, engagement, and pre-wedding collections or reserve your
@@ -566,7 +566,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="px-7 py-4 border border-secondary-fixed/50 text-surface font-label-caps text-label-caps uppercase tracking-widest hover:bg-secondary hover:border-secondary transition-colors"
             >
-              WhatsApp Concierge
+              WhatsApp Us
             </a>
           </div>
         </div>

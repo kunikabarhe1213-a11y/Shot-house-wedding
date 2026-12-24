@@ -254,7 +254,7 @@ export default function ServiceOrderDrawer({ service, onClose }) {
                 Reference: {confirmation.referenceCode}
               </p>
               <p className="font-body-sm text-body-sm text-on-secondary-container">
-                Thank you, {confirmation.clientName}. Our Senior Concierge has logged your{' '}
+                Thank you, {confirmation.clientName}. Our producer has logged your{' '}
                 {confirmation.purpose} request for {confirmation.startDate} and will reach out via
                 WhatsApp and email within 2 hours.
               </p>
@@ -280,7 +280,7 @@ export default function ServiceOrderDrawer({ service, onClose }) {
 
         <div className="p-space-sm bg-surface-container-high text-center">
           <p className="font-label-caps text-[11px] text-outline uppercase tracking-wider">
-            Direct atelier contact:{' '}
+            Direct contact:{' '}
             <a href={CONTACT_INFO.emailHref} className="hover:text-secondary transition-colors">
               {CONTACT_INFO.email}
             </a>{' '}

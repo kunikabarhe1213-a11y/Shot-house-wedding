@@ -12,7 +12,7 @@ function PageLoader() {
   return (
     <div className="w-full min-h-[60vh] flex items-center justify-center bg-surface">
       <span className="font-label-caps text-label-caps uppercase tracking-[0.25em] text-secondary animate-pulse">
-        SHOTHOUSE WEDDINGS
+        SHOTHOUSE
       </span>
     </div>
   );

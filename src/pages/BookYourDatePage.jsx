@@ -19,7 +19,7 @@ const INITIAL_STATE = {
 };
 
 export default function BookYourDatePage() {
-  useDocumentTitle('Book Your Date — Reserve Your Celebration | SHOTHOUSE WEDDINGS');
+  useDocumentTitle('Book Your Date — Reserve Your Celebration | SHOTHOUSE');
   const [searchParams] = useSearchParams();
 
   const [form, setForm] = useState(INITIAL_STATE);
@@ -116,7 +116,7 @@ export default function BookYourDatePage() {
             <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-surface-container border border-outline-variant/30">
               <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
               <span className="font-label-caps text-[10px] uppercase tracking-widest text-secondary">
-                Atelier Commission Desk
+                Booking Desk
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
             </div>
@@ -456,7 +456,7 @@ export default function BookYourDatePage() {
               <div className="bg-surface-container-low rounded-2xl p-8 md:p-10 shadow-sm border border-outline-variant/20 space-y-6">
                 <div className="space-y-2">
                   <span className="font-label-caps text-label-caps uppercase text-secondary">
-                    Direct Concierge
+                    Direct Contact
                   </span>
                   <h3 className="font-headline-md text-headline-md text-primary">
                     Connect With Us
@@ -516,31 +516,34 @@ export default function BookYourDatePage() {
                     </div>
                   </div>
 
-                  <a
-                    href={CONTACT_INFO.instagramHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-between gap-4 bg-surface rounded-xl p-5 shadow-sm border border-outline-variant/20 hover:border-secondary transition-colors group"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-secondary text-[20px]">
-                          photo_camera
-                        </span>
+                  {CONTACT_INFO.instagramAccounts.map((insta) => (
+                    <a
+                      key={insta.id}
+                      href={insta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-4 bg-surface rounded-xl p-5 shadow-sm border border-outline-variant/20 hover:border-secondary transition-colors group"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+                          <span className="material-symbols-outlined text-secondary text-[20px]">
+                            photo_camera
+                          </span>
+                        </div>
+                        <div>
+                          <span className="font-label-caps text-label-caps uppercase text-secondary block">
+                            Instagram · {insta.label}
+                          </span>
+                          <span className="font-body-md text-body-md text-primary font-medium group-hover:text-secondary transition-colors">
+                            {insta.handle}
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <span className="font-label-caps text-label-caps uppercase text-secondary block">
-                          Instagram
-                        </span>
-                        <span className="font-body-md text-body-md text-primary font-medium group-hover:text-secondary transition-colors">
-                          {CONTACT_INFO.instagramHandle}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors text-[20px]">
-                      arrow_outward
-                    </span>
-                  </a>
+                      <span className="material-symbols-outlined text-on-surface-variant group-hover:text-secondary transition-colors text-[20px]">
+                        arrow_outward
+                      </span>
+                    </a>
+                  ))}
 
                   <a
                     href={CONTACT_INFO.facebookHref}
@@ -559,7 +562,7 @@ export default function BookYourDatePage() {
                           Facebook
                         </span>
                         <span className="font-body-md text-body-md text-primary font-medium group-hover:text-secondary transition-colors">
-                          SHOTHOUSE WEDDINGS
+                          SHOTHOUSE
                         </span>
                       </div>
                     </div>

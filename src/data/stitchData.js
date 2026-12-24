@@ -2,31 +2,31 @@ export const HERO_SLIDES = [
   {
     index: 0,
     ariaLabel: 'Slide 1: Aashi and Vidit',
-    alt: 'Aashi and Vidit — SHOTHOUSE WEDDINGS',
+    alt: 'Aashi and Vidit — SHOTHOUSE',
     image: '/images/hero-1.jpg',
   },
   {
     index: 1,
     ariaLabel: 'Slide 2: Aarya and Sharin',
-    alt: 'Aarya and Sharin — SHOTHOUSE WEDDINGS',
+    alt: 'Aarya and Sharin — SHOTHOUSE',
     image: '/images/hero-2.jpg',
   },
   {
     index: 2,
     ariaLabel: 'Slide 3: Pre Wedding',
-    alt: 'Pre Wedding — SHOTHOUSE WEDDINGS',
+    alt: 'Pre Wedding — SHOTHOUSE',
     image: '/images/hero-3.jpg',
   },
   {
     index: 3,
     ariaLabel: 'Slide 4: Wedding Rituals & Celebration',
-    alt: 'Haldi, Mehndi, Varmala and Sacred Rituals — SHOTHOUSE WEDDINGS',
+    alt: 'Haldi, Mehndi, Varmala and Sacred Rituals — SHOTHOUSE',
     image: '/images/hero-4.jpg',
   },
   {
     index: 4,
     ariaLabel: 'Slide 5: Prewedding Photography',
-    alt: 'Ideas For Prewedding Photography — SHOTHOUSE WEDDINGS',
+    alt: 'Ideas For Prewedding Photography — SHOTHOUSE',
     image: '/images/hero-5.jpg',
   },
 ];
@@ -43,7 +43,7 @@ export const HOME_GALLERIES = [
     hoverCta: 'View Full Story',
     subtitle: 'Wedding & Ring Ceremony',
     title: 'Aarya & Deepal — Are Getting Married',
-    location: 'SHOTHOUSE WEDDINGS',
+    location: 'SHOTHOUSE',
     description:
       'Intimate ring ceremony and wedding portraiture for Aarya & Deepal, framed amidst soft lavender florals and timeless elegance.',
   },
@@ -58,7 +58,7 @@ export const HOME_GALLERIES = [
     hoverCta: 'View Gallery',
     subtitle: 'Traditional Wedding',
     title: 'Suri & Niranjan — Sacred Wedding',
-    location: 'SHOTHOUSE WEDDINGS',
+    location: 'SHOTHOUSE',
     description:
       'Sacred havan flames, bridal poise, and regal groom portraiture celebrating the wedding union of Suri & Niranjan.',
   },
@@ -628,7 +628,7 @@ export const ABOUT_REELS_AND_REVIEWS = [
 
 export const ABOUT_COLLAGE = {
   mainImage: '/images/hero-4.jpg',
-  mainAlt: 'SHOTHOUSE WEDDINGS celebration highlights — Haldi, Mehndi, Pheras, and Varmala',
+  mainAlt: 'SHOTHOUSE celebration highlights — Haldi, Mehndi, Pheras, and Varmala',
   insetImage: '/images/hero-1.jpg',
   insetAlt: 'Intimate bridal henna and wedding ceremony detail',
 };
@@ -639,7 +639,7 @@ export const FOUNDERS = [
     role: 'Co-Founder',
     name: 'Pavan Shimpi',
     title: 'Creative Director & Principal Photographer',
-    bio: 'Shaping the visual grammar of SHOTHOUSE WEDDINGS with an eye for quiet emotion, editorial poise, and heirloom composition across every sacred ceremony.',
+    bio: 'Shaping the visual grammar of SHOTHOUSE with an eye for quiet emotion, editorial poise, and heirloom composition across every sacred ceremony.',
     tags: ['Fine Art Stills', 'Direction'],
   },
   {

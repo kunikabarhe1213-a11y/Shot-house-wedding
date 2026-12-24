@@ -7,7 +7,7 @@ import ReelLightboxModal from '../components/ReelLightboxModal';
 import OptimizedImage from '../components/OptimizedImage';
 
 export default function ServicesPage() {
-  useDocumentTitle('Services & Cinema Repertoire | SHOTHOUSE WEDDINGS');
+  useDocumentTitle('Services & Cinema Repertoire | SHOTHOUSE');
 
   const [selectedService, setSelectedService] = useState(null);
   const [activeReel, setActiveReel] = useState(null);
@@ -28,7 +28,7 @@ export default function ServicesPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md pb-space-lg">
           <div className="max-w-2xl space-y-space-xs">
             <span className="font-label-caps text-label-caps uppercase text-secondary tracking-[0.2em] block">
-              Film &amp; Production Atelier
+              Film &amp; Production Studio
             </span>
             <h1 className="font-headline-lg text-headline-lg text-primary tracking-tight">
               Our Services

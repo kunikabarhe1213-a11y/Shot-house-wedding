@@ -3,15 +3,11 @@ import { useModalBehavior } from '../hooks/useModalBehavior';
 const LEGAL_CONTENT = {
   privacy: {
     title: 'Privacy Policy',
-    body: 'SHOTHOUSE WEDDINGS LLP respects the privacy of every couple and family we document. Contact details, celebration dates, and private gallery links submitted through our booking atelier are used solely for producer consultation and archival fulfillment.',
+    body: 'SHOTHOUSE respects the privacy of every couple, client, and family we document. Contact details, celebration dates, and private gallery links submitted through our booking desk are used solely for producer consultation and order fulfillment.',
   },
   terms: {
-    title: 'Terms of Commission',
-    body: 'Wedding and cinema dates are reserved strictly on a first-confirmed schedule upon receipt of the commission retainer. Same-day raw photo data handover and 30-day master archival delivery apply to all standard wedding packages.',
-  },
-  archival: {
-    title: 'Archival Rights',
-    body: 'All photographs, 35mm cinema reels, and heirloom albums delivered under SHOTHOUSE WEDDINGS commissions include personal archival printing and family sharing rights. Commercial syndication requires written atelier clearance.',
+    title: 'Terms of Conditions',
+    body: 'Wedding, shoot, and cinema dates are reserved strictly on a first-confirmed schedule upon receipt of the booking retainer. Same-day raw photo data handover and 30-day master archival delivery apply to all standard wedding packages.',
   },
 };
 
@@ -35,7 +31,7 @@ export default function LegalModal({ topic, onClose }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="font-label-caps text-label-caps uppercase text-secondary tracking-widest block">
-              SHOTHOUSE WEDDINGS LLP
+              SHOTHOUSE
             </span>
             <h3 className="font-headline-md text-headline-sm text-primary mt-1">{content.title}</h3>
           </div>
