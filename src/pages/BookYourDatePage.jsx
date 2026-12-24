@@ -3,7 +3,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { bookingService } from '../services/bookingService';
 import { BOOKING_PURPOSES, PACKAGE_OPTIONS, CONTACT_INFO } from '../utils/constants';
-import { validateBookingFields } from '../utils/bookingValidation';
+import { validateBookingFields, getLocalDateISO } from '../utils/bookingValidation';
 
 const INITIAL_STATE = {
   clientName: '',
@@ -41,7 +41,7 @@ export default function BookYourDatePage() {
     }));
   }, [searchParams]);
 
-  const todayISO = new Date().toISOString().split('T')[0];
+  const todayISO = getLocalDateISO();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -85,7 +85,7 @@ export default function BookYourDatePage() {
         endDate: form.endDate,
         notes: form.notes.trim(),
       });
-      setConfirmation(response.data);
+      setConfirmation({ ...response.data, sheetSync: response.sheetSync });
     } catch (err) {
       if (err.errors) {
         setErrors((prev) => ({ ...prev, ...err.errors }));
@@ -430,6 +430,15 @@ export default function BookYourDatePage() {
                     {confirmation.eventLocation} ({confirmation.selectedPackage}) and will reach out
                     via WhatsApp and email within 2 hours.
                   </p>
+                  {confirmation.sheetSync?.configured && !confirmation.sheetSync?.synced && (
+                    <p
+                      role="status"
+                      className="text-xs text-on-error-container bg-error-container/80 rounded-lg px-4 py-2 max-w-md mx-auto"
+                    >
+                      Your request was saved locally, but automatic studio sheet sync is temporarily
+                      unavailable. Please also tap WhatsApp or Call Now to confirm immediately.
+                    </p>
+                  )}
                   <button
                     id="reset-booking-btn"
                     type="button"

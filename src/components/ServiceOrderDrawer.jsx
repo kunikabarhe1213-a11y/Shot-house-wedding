@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { bookingService } from '../services/bookingService';
 import { CONTACT_INFO } from '../utils/constants';
 import { useModalBehavior } from '../hooks/useModalBehavior';
-import { validateBookingFields } from '../utils/bookingValidation';
+import { validateBookingFields, getLocalDateISO } from '../utils/bookingValidation';
 
 const INITIAL_FORM = {
   clientName: '',
@@ -41,8 +41,11 @@ export default function ServiceOrderDrawer({ service, onClose }) {
     if (apiError) setApiError('');
   };
 
+  const todayISO = getLocalDateISO();
+
   const validate = () => {
     const nextErrors = validateBookingFields(form, {
+      requireFutureDate: true,
       clientNameMessage: 'Please enter client or production house name.',
       locationMessage: 'Please enter city or shooting location.',
       startDateMessage: 'Please select a shoot start date.',
@@ -69,7 +72,7 @@ export default function ServiceOrderDrawer({ service, onClose }) {
         startDate: form.startDate,
         notes: form.notes.trim(),
       });
-      setConfirmation(response.data);
+      setConfirmation({ ...response.data, sheetSync: response.sheetSync });
     } catch (err) {
       if (err.errors) {
         setErrors((prev) => ({ ...prev, ...err.errors }));
@@ -158,6 +161,7 @@ export default function ServiceOrderDrawer({ service, onClose }) {
                     name="startDate"
                     value={form.startDate}
                     onChange={handleChange}
+                    min={todayISO}
                     type="date"
                     className="w-full bg-surface-container-lowest border border-outline-variant/40 px-4 py-3 font-body-sm text-body-sm text-on-surface focus:outline-none focus:border-secondary transition-colors"
                   />
@@ -254,6 +258,15 @@ export default function ServiceOrderDrawer({ service, onClose }) {
                 {confirmation.purpose} request for {confirmation.startDate} and will reach out via
                 WhatsApp and email within 2 hours.
               </p>
+              {confirmation.sheetSync?.configured && !confirmation.sheetSync?.synced && (
+                <p
+                  role="status"
+                  className="text-xs text-on-error-container bg-error-container/80 rounded px-3 py-2"
+                >
+                  Saved locally, but automatic sheet sync could not confirm delivery. Please also
+                  reach us on WhatsApp or Call Now.
+                </p>
+              )}
               <button
                 type="button"
                 onClick={onClose}

@@ -1,5 +1,13 @@
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+export function getLocalDateISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
 /**
  * Validates reservation and service order form fields consistently across booking views.
  */
@@ -34,7 +42,7 @@ export function validateBookingFields(
   if (!form.startDate) {
     errors.startDate = startDateMessage;
   } else if (requireFutureDate) {
-    const todayISO = new Date().toISOString().split('T')[0];
+    const todayISO = getLocalDateISO();
     if (form.startDate < todayISO) {
       errors.startDate = 'Start date cannot be in the past.';
     }

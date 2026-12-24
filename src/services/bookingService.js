@@ -42,6 +42,12 @@ function saveLocalBooking(booking) {
   }
 }
 
+function toSheetCell(value) {
+  const str = String(value ?? '');
+  // Prefix leading formula characters (e.g. "+91 ...") so Google Sheets stores plain text instead of #ERROR!
+  return /^[=+\-@]/.test(str) ? `'${str}` : str;
+}
+
 async function sendToGoogleSheetWebhook(booking) {
   if (!WEBHOOK_URL) return { configured: false, synced: false };
 
@@ -60,7 +66,7 @@ async function sendToGoogleSheetWebhook(booking) {
     booking.endDate,
     booking.notes,
     booking.status,
-  ];
+  ].map(toSheetCell);
 
   // Use text/plain to avoid CORS preflight failures against Google Apps Script web apps
   const res = await fetch(WEBHOOK_URL, {
@@ -70,8 +76,9 @@ async function sendToGoogleSheetWebhook(booking) {
     redirect: 'follow',
   });
 
-  if (!res.ok) {
-    throw new Error('Could not sync booking to Google Sheets.');
+  const payload = await res.json().catch(() => null);
+  if (!res.ok || !payload?.ok) {
+    throw new Error(payload?.error || 'Could not sync booking to Google Sheets.');
   }
 
   return { configured: true, synced: true };
